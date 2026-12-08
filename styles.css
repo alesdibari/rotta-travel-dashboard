@@ -25,3 +25,44 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .vault-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top,#152a46,#080f1b 60%)}.vault-panel{width:min(460px,100%);background:#101f34;border:1px solid #2e4765;border-radius:20px;padding:27px;box-shadow:0 18px 50px #0008}.vault-panel h1{font-size:30px;line-height:1.12}.vault-panel form{display:grid;gap:15px;margin-top:20px}.vault-error{color:#ff9fae;font-size:13px;min-height:20px}.vault-foot{margin-top:25px!important}.vault-panel .btn{width:100%}.vault-panel .field input{font-size:16px}
+
+/* ROTTA Secure - iPhone PWA layout fix */
+@media (max-width: 780px) {
+  .app .main {
+    padding-top: calc(17px + env(safe-area-inset-top, 0px));
+  }
+
+  .app .topbar {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .app .mobile-brand {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .app .top-actions {
+    display: flex;
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .app .trip-select {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    max-width: none;
+  }
+
+  .app .topbar .newtrip-btn {
+    flex: 0 0 auto;
+    font-size: 12px;
+    padding: 10px 12px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
