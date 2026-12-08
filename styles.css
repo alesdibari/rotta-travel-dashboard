@@ -25,3 +25,52 @@
     @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .vault-screen{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at top,#152a46,#080f1b 60%)}.vault-panel{width:min(460px,100%);background:#101f34;border:1px solid #2e4765;border-radius:20px;padding:27px;box-shadow:0 18px 50px #0008}.vault-panel h1{font-size:30px;line-height:1.12}.vault-panel form{display:grid;gap:15px;margin-top:20px}.vault-error{color:#ff9fae;font-size:13px;min-height:20px}.vault-foot{margin-top:25px!important}.vault-panel .btn{width:100%}.vault-panel .field input{font-size:16px}
+/* iPhone / iOS PWA safe-area fix */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html, body {
+  min-height: 100%;
+}
+
+body {
+  padding-top: max(12px, var(--safe-top));
+  padding-bottom: max(12px, var(--safe-bottom));
+}
+
+/* Spazio extra per la parte alta della web app su iPhone */
+@media (max-width: 768px) {
+  header,
+  .topbar,
+  .toolbar,
+  .page-header,
+  .hero-header,
+  .dashboard-header {
+    padding-top: 12px !important;
+  }
+
+  /* Forza il blocco controlli superiori ad andare a capo */
+  .topbar,
+  .toolbar,
+  .page-header,
+  .hero-header,
+  .dashboard-header {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  /* Il selettore viaggio e il pulsante Nuovo viaggio diventano cliccabili e a piena larghezza */
+  select,
+  button {
+    max-width: 100%;
+  }
+}
+
+/* Safe area in basso per la bottom bar */
+.bottom-nav,
+.mobile-nav,
+nav {
+  padding-bottom: calc(var(--safe-bottom) + 8px);
+}
